@@ -1,0 +1,225 @@
+.screen {
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    width: 80%;
+    margin: 50px auto;
+}
+
+.menu-img {
+    width: 200px;
+    display: block;
+    margin: 20px auto;
+    border-radius: 10px;
+}
+
+.btn {
+    padding: 12px 25px;
+    font-size: 18px;
+    background: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.btn-red { background: #e74c3c; }
+
+#num-tel {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2e86c1;
+    background: #f0f0f0;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+#game {
+    width: 100%; /* Prend toute la largeur disponible */
+    max-width: 1000px; /* Plus grand sur ordinateur */
+    height: 500px; /* On augmente encore la hauteur */
+    margin: 10px auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    background: linear-gradient(180deg, #5dade2 0%, #2e86c1 100%);
+    border-bottom: 12px solid #edbb99;
+    box-shadow: 0px 10px 40px rgba(0,0,0,0.4);
+}
+/* On ajoute quelques bulles en arrière-plan pour le style */
+/* Animation des bulles */
+.bubbles {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    z-index: 1; /* Derrière le dino */
+}
+
+.bubbles span {
+    width: 15px; /* Un peu plus gros pour mieux voir */
+    height: 15px;
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.6); /* Un petit contour pour l'éclat */
+    border-radius: 50%;
+    animation: rise 4s infinite ease-in;
+    position: relative;
+    bottom: -20px;
+}
+
+@keyframes rise {
+    0% { transform: translateY(0) scale(1); opacity: 0; }
+    20% { opacity: 0.6; }
+    80% { opacity: 0.6; }
+    100% { transform: translateY(-350px) scale(0.5); opacity: 0; }
+}
+
+/* On fait varier la vitesse de chaque bulle */
+.bubbles span:nth-child(2) { animation-duration: 3s; animation-delay: 1s; }
+.bubbles span:nth-child(3) { animation-duration: 5s; animation-delay: 2s; }
+
+/* Menu de départ */
+#start-menu {
+    text-align: center;
+    padding-top: 100px;
+    font-family: 'Arial', sans-serif;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    background-color: #ff4757;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+button:hover { transform: scale(1.1); }
+
+/* Écran de victoire caché au milieu */
+#victory-screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    z-index: 10;
+    width: 80%;
+}
+
+#victory-img { width: 150px; border-radius: 10px; }
+
+
+
+
+
+#dino {
+    width: 350px;
+    height: 250px;
+    background-image: url('elasmo.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    position: absolute;
+    bottom: -30px;
+    z-index: 10; /* Pour passer devant les algues */
+}
+
+/* On change la durée à 1.2s et on ajoute un "plateau" en l'air */
+.animate-jump {
+    animation: jump 1.0s ease-out; 
+}
+
+@keyframes jump {
+    0% { top: 250px; }   /* Position au sol */
+    30% { top: 50px; }   /* Monte très haut */
+    70% { top: 50px; }   /* PLANE longtemps (le secret !) */
+    100% { top: 250px; } /* Redescend */
+}
+
+#cactus {
+    width: 200px;
+    height: 200px;
+    background-image: url('chat.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    position: absolute;
+    bottom: 0; 
+    transform: translateY(40px); /* On le plaque bien au sol */
+    right: -200px; 
+    animation: move-cactus infinite linear;
+}
+
+/* On ajuste l'arrivée de l'animation à la largeur max (800px) */
+@keyframes move-cactus {
+    0% { right: -90px; }
+    100% { right: 100%; } /* Utilise 100% pour que ça marche peu importe la largeur */
+}
+
+
+#score {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+
+
+
+/* --- LES ALGUES --- */
+.seaweed-container {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0; /* Derrière le dino */
+    pointer-events: none;
+}
+
+.seaweed {
+    position: absolute;
+    bottom: -10px;
+    width: 20px;
+    height: 150px; /* Taille de base */
+    background: #27ae60;
+    border-radius: 50% 50% 0 0;
+    opacity: 0.6;
+    transform-origin: bottom center;
+    animation: sway 3s infinite ease-in-out;
+}
+
+/* On personnalise chaque algue */
+.s1 { left: 50px; height: 120px; animation-delay: 0s; }
+.s2 { left: 250px; height: 180px; animation-delay: 1s; opacity: 0.4; }
+.s3 { left: 450px; height: 140px; animation-delay: 0.5s; }
+
+@keyframes sway {
+    0% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+    100% { transform: rotate(-5deg); }
+}
+
+/* --- LE BATTEMENT DE COEUR --- */
+.pulse {
+    animation: heartBeat 1.2s infinite;
+}
+
+@keyframes heartBeat {
+    0% { transform: scale(1); }
+    20% { transform: scale(1.1); }
+    40% { transform: scale(1); }
+    60% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}

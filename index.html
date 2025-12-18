@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Jeu pour Livia bébéchou</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+    <div id="start-menu" class="screen">
+    <img src="accueil2..png" alt="Jurassic Cat Logo" style="width: 100%; max-width: 500px; margin-bottom: 10px;">
+    
+    <p style="font-style: italic; color: #2e86c1; margin-bottom: 20px;">
+        Arriveras-tu à atteindre un score de 400 points ?
+    </p>
+
+    <img src="accueil.jpg" class="menu-img">
+    <button class="btn" onclick="startGame()">START GAME</button>
+</div>
+
+    
+
+    <div id="game" style="display: none;">
+        <div class="seaweed-container">
+            <div class="seaweed s1"></div>
+            <div class="seaweed s2"></div>
+            <div class="seaweed s3"></div>
+        </div>
+        <div class="bubbles">
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div id="score">Score: 0</div>
+        <div id="dino"></div>
+        <div id="cactus"></div>
+    </div>
+
+    <div id="game-over-screen" class="screen" style="display: none;">
+        <h1>GAME OVER...💔 </h1>
+        <img src="perdu.jpg" class="menu-img">
+        <button class="btn" onclick="location.reload()">RESTART</button>
+    </div>
+
+    <div id="gift-screen" class="screen" style="display: none;">
+        <h1>BIEN JOUÉ ! </h1>
+        <p>Tu as reçu un cadeau...</p>
+        <button class="btn" onclick="showStep1()">Prendre le cadeau 🎁</button>
+        <button class="btn btn-red" onclick="alert('Erreur : Tu ne peux pas refuser ce cadeau chien d‘la casse. ')">Refuser le cadeau 💔</button>
+    </div>
+
+    <div id="step1-screen" class="screen" style="display: none;">
+        <h1>Wanna go on a date with me ?</h1>
+        <img src="question.jpg" class="menu-img">
+        <div class="buttons">
+            <button class="btn pulse" onclick="showStep2()">Accepter 😅😅😅</button>
+            <button class="btn btn-red" onclick="showRefuse()">Refuser💔</button>
+        </div>
+    </div>
+
+    <div id="step2-screen" class="screen" style="display: none;">
+        <h1>Es-tu sûre ? 🧐</h1>
+        <img src="sur.jpg" class="menu-img">
+        <div class="buttons">
+            <button class="btn" onclick="showStep3()">Oui </button>
+            <button class="btn btn-red" onclick="showRefuse()">Non...</button>
+        </div>
+    </div>
+
+    <div id="step3-screen" class="screen" style="display: none;">
+        <h1>LET'S GOOOOOOOO ! 🔥</h1>
+        <img src="letsgo.jpg" class="menu-img">
+        <button class="btn" onclick="showFinal()">do you think...</button>
+    </div>
+
+    <div id="final-screen" class="screen" style="display: none;">
+        <h1>THIS COULD BE US...?😅❤️‍🔥</h1>
+        <img src="thiscouldbeus.jpg" class="menu-img">
+        <p id="num-tel"> you can text me there : 0767442860</p>
+    </div>
+
+    <div id="refuse-screen" class="screen" style="display: none;">
+        <h1>Bon bah c'est okay j'ai plus qu'à m'améliorer...😅 </h1>
+        <img src="refus.jpg" class="menu-img">
+        <button class="btn" onclick="showStep1()">Changer d'avis ?</button>
+    </div>
+</div>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
